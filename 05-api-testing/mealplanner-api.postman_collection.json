@@ -1,0 +1,271 @@
+{
+  "info": {
+    "_postman_id": "5fec4e52-c83d-4332-bbc2-8aee7a9b69ae",
+    "name": "MealPlanner – TheMealDB API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51963093",
+    "_collection_link": "https://go.postman.co/collection/51963093-5fec4e52-c83d-4332-bbc2-8aee7a9b69ae?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "API-01 Search meal by name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response time is under 1000ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(1000);\r\n});\r\n\r\npm.test(\"Response contains meals with a name\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.meals).to.be.an(\"array\");\r\n    pm.expect(json.meals[0]).to.have.property(\"strMeal\");\r\n});\r\n\r\npm.test(\"Meal name contains the search term\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.meals[0].strMeal).to.include(\"Arrabiata\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/search.php?s=Arrabiata",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search.php"
+          ],
+          "query": [
+            {
+              "key": "s",
+              "value": "Arrabiata"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-02 Filter meals by ingredient",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response time is under 1000ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(1000);\r\n});\r\n\r\npm.test(\"Each meal has a name and an id\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.meals).to.be.an(\"array\").that.is.not.empty;\r\n    json.meals.forEach(function (meal) {\r\n        pm.expect(meal).to.have.property(\"strMeal\");\r\n        pm.expect(meal).to.have.property(\"idMeal\");\r\n    });\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filter.php?i=chicken_breast",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filter.php"
+          ],
+          "query": [
+            {
+              "key": "i",
+              "value": "chicken_breast"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-03 Lookup meal by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response time is under 1000ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(1000);\r\n});\r\n\r\npm.test(\"Returns exactly one meal with the requested id\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.meals).to.have.lengthOf(1);\r\n    pm.expect(json.meals[0].idMeal).to.eql(\"52772\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lookup.php?i=52772",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lookup.php"
+          ],
+          "query": [
+            {
+              "key": "i",
+              "value": "52772"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-05 List categories",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response time is under 1000ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(1000);\r\n});\r\n\r\npm.test(\"Categories list is not empty and has names\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.categories).to.be.an(\"array\").that.is.not.empty;\r\n    pm.expect(json.categories[0]).to.have.property(\"strCategory\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/categories.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categories.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-04 Random meal",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response time is under 1000ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(1000);\r\n});\r\n\r\npm.test(\"Returns one meal with a name\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.meals).to.have.lengthOf(1);\r\n    pm.expect(json.meals[0]).to.have.property(\"strMeal\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/random.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "random.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-06 Search unknown meal",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"No server error (status below 500)\", function () {\r\n    pm.expect(pm.response.code).to.be.below(500);\r\n});\r\n\r\npm.test(\"Response is valid JSON\", function () {\r\n    pm.expect(function () { pm.response.json(); }).to.not.throw();\r\n});\r\npm.test(\"Unknown meal returns 'meals: null'\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.meals).to.be.null;\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/search.php?s=zzzzxxx",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search.php"
+          ],
+          "query": [
+            {
+              "key": "s",
+              "value": "zzzzxxx"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-07 Search with empty term",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"No server error (status below 500)\", function () {\r\n    pm.expect(pm.response.code).to.be.below(500);\r\n});\r\n\r\npm.test(\"Response is valid JSON\", function () {\r\n    pm.expect(function () { pm.response.json(); }).to.not.throw();\r\n});\r\npm.test(\"Empty search term returns a list of meals (current behavior)\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.meals).to.be.an(\"array\").that.is.not.empty;\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/search.php?s=",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search.php"
+          ],
+          "query": [
+            {
+              "key": "s",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-08 Lookup invalid ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"No server error (status below 500)\", function () {\r\n    pm.expect(pm.response.code).to.be.below(500);\r\n});\r\n\r\npm.test(\"Response is valid JSON\", function () {\r\n    pm.expect(function () { pm.response.json(); }).to.not.throw();\r\n});\r\npm.test(\"Invalid ID returns 'meals: null'\", function () {\r\n    pm.expect(pm.response.json().meals).to.be.null;\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lookup.php?i=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lookup.php"
+          ],
+          "query": [
+            {
+              "key": "i",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
